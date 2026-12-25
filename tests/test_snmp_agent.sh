@@ -11,10 +11,10 @@ DISK_TYPE=1.3.6.1.2.1.25.2.1.4
 case "${SNMP_TEST_VERSION:?SNMP_TEST_VERSION is required}" in
   v1) AUTH=(-v1 -c Public1) ;;
   v2c) AUTH=(-v2c -c Public2) ;;
-  v3-a) AUTH=(-v3 -l authPriv -u User3a -a SHA -A Auth3a-2026-XYZ! -x AES256 -X Encrypt3a-2026!!) ;;
+  v3-a) AUTH=(-v3 -l authPriv -u User3a -a SHA -A Auth3a-2026-XYZ! -x AES -X Encrypt3a-2026!!) ;;
   v3-b) AUTH=(-v3 -l authPriv -u User3b -a MD5 -A Auth3b-2026-XYZ! -x DES -X Encrypt3b-2026!!) ;;
-  v3-c) AUTH=(-v3 -l authPriv -u User3c -a SHA-256 -A Auth3c-2026-XYZ! -x AES256 -X Encrypt3c-2026!!) ;;
-  v3-d) AUTH=(-v3 -l authPriv -u User3d -a SHA-512 -A Auth3d-2026-XYZ! -x AES256 -X Encrypt3d-2026!!) ;;
+  v3-c) AUTH=(-v3 -l authPriv -u User3c -a SHA-256 -A Auth3c-2026-XYZ! -x AES -X Encrypt3c-2026!!) ;;
+  v3-d) AUTH=(-v3 -l authPriv -u User3d -a SHA-512 -A Auth3d-2026-XYZ! -x AES -X Encrypt3d-2026!!) ;;
   *) echo "Unsupported SNMP_TEST_VERSION: $SNMP_TEST_VERSION" >&2; exit 2 ;;
 esac
 snmp_walk() { snmpwalk -On -Oe -t 3 -r 1 -m '' -M '' "${AUTH[@]}" "$HOST:$PORT" "$1"; }
