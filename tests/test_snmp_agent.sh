@@ -29,11 +29,12 @@ find_index() {
       sub(/^.* = OID: /, "", value)
       sub(/^\./, "", value)
       if (value == wanted) {
+        row_id=$1
         sub(/^.*\./, "", row_id)
-        sub(/^.*\./, "", index)
         print row_id
         exit
       }
+    }
     }
   ' <<<"$types"
 }
