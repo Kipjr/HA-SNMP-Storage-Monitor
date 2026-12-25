@@ -17,7 +17,7 @@ case "${SNMP_TEST_VERSION:?SNMP_TEST_VERSION is required}" in
   v3-d) AUTH=(-v3 -l authPriv -u User3d -a SHA-512 -A Auth3d -x AES256 -X Encryption3d) ;;
   *) echo "Unsupported SNMP_TEST_VERSION: $SNMP_TEST_VERSION" >&2; exit 2 ;;
 esac
-snmp_walk() { snmpwalk -On -t 3 -r 1 -m '' -M '' "${AUTH[@]}" "$HOST:$PORT" "$1"; }
+snmp_walk() { snmpwalk -On -Oe -t 3 -r 1 -m '' -M '' "${AUTH[@]}" "$HOST:$PORT" "$1"; }
 echo "Checking SNMP agent identity for $SNMP_TEST_VERSION"
 snmpget -On -t 3 -r 1 -m '' -M '' "${AUTH[@]}" "$HOST:$PORT" 1.3.6.1.2.1.1.5.0
 types="$(snmp_walk "$STORAGE_TYPE")"
