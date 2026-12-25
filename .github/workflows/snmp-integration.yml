@@ -1,4 +1,4 @@
-name: SNMP integration matrix
+name: SNMP integration tests
 
 on:
   push:
@@ -11,30 +11,12 @@ permissions:
   contents: read
 
 jobs:
-  snmp-agent-tests:
-    name: SNMP ${{ matrix.version }}
+  snmp-integration:
+    name: SNMP integration
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - version: v1
-            security: community Public1
-          - version: v2c
-            security: community Public2
-          - version: v3-a
-            security: SHA1 / AES256
-          - version: v3-b
-            security: MD5 / DES
-          - version: v3-c
-            security: SHA256 / AES256
-          - version: v3-d
-            security: SHA512 / AES256
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.13"
+
       - name: Install SNMP server, client and MIB downloader
         run: |
           sudo apt-get update
@@ -42,17 +24,23 @@ jobs:
           sudo add-apt-repository -y multiverse
           sudo apt-get update
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y snmp snmpd snmp-mibs-downloader
+
       - name: Download and enable SNMP MIBs
         run: |
           sudo download-mibs
           sudo sed -i 's/^mibs :/# mibs :/' /etc/snmp/snmp.conf
           snmptranslate -m ALL -IR -On hrStorageDescr
-      - name: Configure SNMP agent
+
+      - name: Configure SNMP agent and all authentication types
         run: sudo bash tests/configure_snmp_agent.sh
-      - name: Test ${{ matrix.version }} storage OIDs
-        env:
-          SNMP_TEST_VERSION: ${{ matrix.version }}
-        run: bash tests/test_snmp_agent.sh
-      - name: Show SNMP agent logs on failure
-        if: failure()
-        run: sudo journalctl -u snmpd --no-pager -n 100
+
+      - name: Run SNMP authentication test matrix
+        id: snmp-tests
+        run: bash tests/run_snmp_matrix.sh
+
+      - name: Collect SNMP agent logs
+        if: always()
+        run: |
+          echo "## SNMP agent diagnostics" >> "$GITHUB_STEP_SUMMARY"
+          sudo systemctl status snmpd --no-pager >> "$GITHUB_STEP_SUMMARY" 2>&1 || true
+          sudo journalctl -u snmpd --no-pager -n 200
