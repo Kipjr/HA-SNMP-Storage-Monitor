@@ -72,6 +72,7 @@ from custom_components.snmp_storage_monitor.snmp import SnmpClient
         "snmpv3-sha512-aes",
     ),
 )
+@pytest.mark.allow_hosts(["127.0.0.1"])
 async def test_component_reads_live_snmp_storage(
     hass: HomeAssistant,
     version: str,
