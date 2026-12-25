@@ -63,7 +63,14 @@ from custom_components.snmp_storage_monitor.snmp import SnmpClient
             },
         ),
     ],
-    ids=("snmp-v1", "snmp-v2c", "snmpv3-sha-aes", "snmpv3-md5-des", "snmpv3-sha256-aes", "snmpv3-sha512-aes"),
+    ids=(
+        "snmp-v1",
+        "snmp-v2c",
+        "snmpv3-sha-aes",
+        "snmpv3-md5-des",
+        "snmpv3-sha256-aes",
+        "snmpv3-sha512-aes",
+    ),
 )
 async def test_component_reads_live_snmp_storage(
     hass: HomeAssistant,
