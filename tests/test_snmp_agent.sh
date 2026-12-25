@@ -27,8 +27,9 @@ find_index() {
     $0 ~ / = OID: / {
       value=$0
       sub(/^.* = OID: /, "", value)
+      sub(/^\./, "", value)
       if (value == wanted) {
-        row_id=$1
+        sub(/^.*\./, "", row_id)
         sub(/^.*\./, "", index)
         print row_id
         exit
