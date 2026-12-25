@@ -21,10 +21,10 @@ sudo chmod 600 /var/lib/snmp/snmpd.conf
 sudo systemctl stop snmpd
 
 # Create persistent SNMPv3 USM users while snmpd is stopped.
-net-snmp-create-v3-user -ro -A "Auth3a-2026-XYZ!" -a SHA -X "Encrypt3a-2026!!" -x AES256 User3a
+net-snmp-create-v3-user -ro -A "Auth3a-2026-XYZ!" -a SHA -X "Encrypt3a-2026!!" -x AES User3a
 net-snmp-create-v3-user -ro -A "Auth3b-2026-XYZ!" -a MD5 -X "Encrypt3b-2026!!" -x DES User3b
-net-snmp-create-v3-user -ro -A "Auth3c-2026-XYZ!" -a SHA-256 -X "Encrypt3c-2026!!" -x AES256 User3c
-net-snmp-create-v3-user -ro -A "Auth3d-2026-XYZ!" -a SHA-512 -X "Encrypt3d-2026!!" -x AES256 User3d
+net-snmp-create-v3-user -ro -A "Auth3c-2026-XYZ!" -a SHA-256 -X "Encrypt3c-2026!!" -x AES User3c
+net-snmp-create-v3-user -ro -A "Auth3d-2026-XYZ!" -a SHA-512 -X "Encrypt3d-2026!!" -x AES User3d
 
 # Ensure read-only access is present, even if the utility does not add it.
 for user in User3a User3b User3c User3d; do
