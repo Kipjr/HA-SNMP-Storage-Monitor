@@ -9,10 +9,10 @@ sudo chown Debian-snmp:Debian-snmp "$PERSISTENT"
 sudo chmod 600 "$PERSISTENT"
 
 sudo tee "$PERSISTENT" >/dev/null <<'EOF'
-createUser User3a SHA Auth3a AES256 Encryption3a
-createUser User3b MD5 Auth3b DES Encryption3b
-createUser User3c SHA-256 Auth3c AES256 Encryption3c
-createUser User3d SHA-512 Auth3d AES256 Encryption3d
+createUser User3a SHA Auth3a-2026-XYZ! AES256 Encrypt3a-2026!!
+createUser User3b MD5 Auth3b-2026-XYZ! DES Encrypt3b-2026!!
+createUser User3c SHA-256 Auth3c-2026-XYZ! AES256 Encrypt3c-2026!!
+createUser User3d SHA-512 Auth3d-2026-XYZ! AES256 Encrypt3d-2026!!
 EOF
 
 sudo tee "$AGENT" >/dev/null <<'EOF'
