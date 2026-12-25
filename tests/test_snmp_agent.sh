@@ -35,20 +35,19 @@ find_index() {
         exit
       }
     }
-    }
   ' <<<"$types"
 }
 read_row() {
-  local label="$1" index="$2"
-  if [[ -z "$index" ]]; then
+  local label="$1" row_index="$2"
+  if [[ -z "$row_index" ]]; then
     echo "No $label row found in hrStorageTable" >&2
     echo "$types" >&2
     exit 1
   fi
-  echo "$label index=$index"
-  snmpget -On -t 3 -r 1 -m '' -M '' "${AUTH[@]}" "$HOST:$PORT" "$STORAGE_DESCR.$index"
-  snmpget -On -t 3 -r 1 -m '' -M '' "${AUTH[@]}" "$HOST:$PORT" "$STORAGE_SIZE.$index"
-  snmpget -On -t 3 -r 1 -m '' -M '' "${AUTH[@]}" "$HOST:$PORT" "$STORAGE_USED.$index"
+  echo "$label index=$row_index"
+  snmpget -On -t 3 -r 1 -m '' -M '' "${AUTH[@]}" "$HOST:$PORT" "$STORAGE_DESCR.$row_index"
+  snmpget -On -t 3 -r 1 -m '' -M '' "${AUTH[@]}" "$HOST:$PORT" "$STORAGE_SIZE.$row_index"
+  snmpget -On -t 3 -r 1 -m '' -M '' "${AUTH[@]}" "$HOST:$PORT" "$STORAGE_USED.$row_index"
 }
 memory_index="$(find_index "$MEMORY_TYPE")"
 disk_index="$(find_index "$DISK_TYPE")"
