@@ -125,7 +125,10 @@ class SnmpClient:
             )
             return args
         except Exception as err:
-            raise SnmpConnectionError("Unable to create SNMP target") from err
+            _LOGGER.exception("Unable to create SNMP target: host=%s port=%s", self.host, self.port)
+            raise SnmpConnectionError(
+                f"Unable to create SNMP target for {self.host}:{self.port}: {err}"
+            ) from err
 
     async def async_get(self, oid: str):
         """Read one OID."""
@@ -135,7 +138,10 @@ class SnmpClient:
                 *await self._args(), ObjectType(ObjectIdentity(oid))
             )
         except Exception as err:
-            raise SnmpConnectionError(f"SNMP GET failed for {oid}") from err
+            _LOGGER.exception("SNMP GET transport failure: host=%s oid=%s", self.host, oid)
+            raise SnmpConnectionError(
+                f"SNMP GET failed for {oid} on {self.host}: {err}"
+            ) from err
 
         if indication:
             raise SnmpConnectionError(str(indication))
@@ -208,7 +214,12 @@ class SnmpClient:
         try:
             sysname_ok = self._has_snmp_value(await self.async_get(SYS_NAME_OID))
         except SnmpMonitorError as err:
-            _LOGGER.debug("SNMP sysName probe failed on %s: %s", self.host, err)
+            _LOGGER.warning(
+                "SNMP sysName probe failed on %s: %s",
+                self.host,
+                err,
+                exc_info=err,
+            )
 
         try:
             descriptions = await self.async_walk(HR_STORAGE_DESCR_OID)
@@ -218,6 +229,7 @@ class SnmpClient:
                 "SNMP hrStorageDescr probe failed on %s: %s",
                 self.host,
                 err,
+                exc_info=err,
             )
 
         _LOGGER.debug(
