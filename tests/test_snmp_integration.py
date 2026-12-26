@@ -1,5 +1,8 @@
 """Component integration tests with mocked PySNMP commands; no network sockets."""
 
+# Tests deliberately inspect the internal command argument factory.
+# pylint: disable=protected-access
+
 from unittest.mock import AsyncMock
 
 import pytest
@@ -11,10 +14,14 @@ from custom_components.snmp_storage_monitor.snmp import SnmpClient
 class FakeValue:
     """Minimal PySNMP value object."""
 
+    # PySNMP exposes this method using its historical camelCase API.
+    # pylint: disable=too-few-public-methods
+
     def __init__(self, value: str) -> None:
         self.value = value
 
-    def prettyPrint(self) -> str:
+    def prettyPrint(self) -> str:  # pylint: disable=invalid-name
+        """Return the value in PySNMP display format."""
         return self.value
 
 
