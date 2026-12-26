@@ -102,13 +102,13 @@ async def test_component_reads_live_snmp_storage(
             f"SNMP GET sysName failed for version {version}: "
             f"{type(err).__name__}: {err}"
         )
-    assert client._has_snmp_value(sysname), (
-        f"SNMP GET sysName returned an invalid value: {sysname.prettyPrint()}"
+    assert sysname.prettyPrint() == "snmp-ci-agent", (
+        f"SNMP GET sysName returned unexpected value: {sysname.prettyPrint()}"
     )
 
     try:
         descriptions = await client.async_walk("1.3.6.1.2.1.25.2.3.1.3")
-    except Exception as err:
+    except SnmpMonitorError as err:
         pytest.fail(
             f"SNMP WALK hrStorageDescr failed for version {version}: "
             f"{type(err).__name__}: {err}"
@@ -120,7 +120,7 @@ async def test_component_reads_live_snmp_storage(
 
     try:
         rows = await client.async_get_storage_table()
-    except Exception as err:
+    except SnmpMonitorError as err:
         pytest.fail(
             f"SNMP storage table read failed for version {version}: "
             f"{type(err).__name__}: {err}"
