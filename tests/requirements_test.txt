@@ -3,3 +3,4 @@ pytest-cov>=5
 pytest-homeassistant-custom-component
 pytest-asyncio>=0.25
 pysnmp>=7
+cryptography>=50.0.0
