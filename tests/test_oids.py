@@ -16,6 +16,7 @@ from custom_components.snmp_storage_monitor.const import (
 
 
 @pytest.mark.unit
+@pytest.mark.unit
 def test_hr_storage_column_oids() -> None:
     """Verify the HOST-RESOURCES-MIB storage column OIDs."""
     assert HR_STORAGE_TYPE_OID == "1.3.6.1.2.1.25.2.3.1.2"
@@ -25,6 +26,7 @@ def test_hr_storage_column_oids() -> None:
     assert HR_STORAGE_USED_OID == "1.3.6.1.2.1.25.2.3.1.6"
 
 
+@pytest.mark.unit
 def test_storage_types_and_sysname_oid() -> None:
     """Verify storage type and system name OIDs."""
     assert HR_STORAGE_RAM == "1.3.6.1.2.1.25.2.1.2"
@@ -32,6 +34,7 @@ def test_storage_types_and_sysname_oid() -> None:
     assert SYS_NAME_OID == "1.3.6.1.2.1.1.5.0"
 
 
+@pytest.mark.unit
 def test_snmp_version_mapping() -> None:
     """Verify PySNMP message processing model mappings."""
     assert SNMP_VERSIONS == {"1": 0, "2c": 1, "3": None}
