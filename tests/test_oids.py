@@ -1,4 +1,6 @@
-"""OID definition tests."""
+"""OID definition unit tests."""
+
+import pytest
 
 from custom_components.snmp_storage_monitor.const import (
     HR_STORAGE_DESCR_OID,
@@ -13,6 +15,7 @@ from custom_components.snmp_storage_monitor.const import (
 )
 
 
+@pytest.mark.unit
 def test_hr_storage_column_oids() -> None:
     """Verify the HOST-RESOURCES-MIB storage column OIDs."""
     assert HR_STORAGE_TYPE_OID == "1.3.6.1.2.1.25.2.3.1.2"
