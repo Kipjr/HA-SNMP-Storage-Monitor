@@ -1,5 +1,8 @@
 """Live integration tests against the SNMP agent configured by CI."""
 
+# The socket fixture is intentionally requested only for this live-test module.
+# pylint: disable=unused-argument
+
 import pytest
 from homeassistant.core import HomeAssistant
 
@@ -14,6 +17,7 @@ from custom_components.snmp_storage_monitor.const import (
     CONF_USERNAME,
     CONF_VERSION,
 )
+from custom_components.snmp_storage_monitor.exceptions import SnmpMonitorError
 from custom_components.snmp_storage_monitor.snmp import SnmpClient
 
 
@@ -93,7 +97,7 @@ async def test_component_reads_live_snmp_storage(
 
     try:
         sysname = await client.async_get("1.3.6.1.2.1.1.5.0")
-    except Exception as err:
+    except SnmpMonitorError as err:
         pytest.fail(
             f"SNMP GET sysName failed for version {version}: "
             f"{type(err).__name__}: {err}"
