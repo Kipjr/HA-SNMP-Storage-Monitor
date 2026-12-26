@@ -76,6 +76,7 @@ from custom_components.snmp_storage_monitor.snmp import SnmpClient
 @pytest.mark.enable_socket
 async def test_component_reads_live_snmp_storage(
     hass: HomeAssistant,
+    socket_enabled: None,
     version: str,
     credentials: dict[str, str],
 ) -> None:
