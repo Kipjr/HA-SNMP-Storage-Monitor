@@ -1,3 +1,5 @@
 pytest>=8.3
 pytest-cov>=5
-pysnmp>=7.1.27
+pytest-homeassistant-custom-component
+pytest-asyncio>=0.25
+pysnmp>=7
