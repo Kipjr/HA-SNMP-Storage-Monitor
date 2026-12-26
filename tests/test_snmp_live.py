@@ -72,7 +72,8 @@ from custom_components.snmp_storage_monitor.snmp import SnmpClient
         "snmpv3-sha512-aes",
     ),
 )
-@pytest.mark.allow_hosts(["127.0.0.1"])
+@pytest.mark.live
+@pytest.mark.enable_socket
 async def test_component_reads_live_snmp_storage(
     hass: HomeAssistant,
     version: str,
@@ -89,9 +90,36 @@ async def test_component_reads_live_snmp_storage(
         },
     )
 
-    assert await client.async_test_permissions() == (True, True)
+    try:
+        sysname = await client.async_get("1.3.6.1.2.1.1.5.0")
+    except Exception as err:
+        pytest.fail(
+            f"SNMP GET sysName failed for version {version}: "
+            f"{type(err).__name__}: {err}"
+        )
+    assert client._has_snmp_value(sysname), (
+        f"SNMP GET sysName returned an invalid value: {sysname.prettyPrint()}"
+    )
 
-    rows = await client.async_get_storage_table()
+    try:
+        descriptions = await client.async_walk("1.3.6.1.2.1.25.2.3.1.3")
+    except Exception as err:
+        pytest.fail(
+            f"SNMP WALK hrStorageDescr failed for version {version}: "
+            f"{type(err).__name__}: {err}"
+        )
+    assert descriptions, (
+        "SNMP agent responded, but hrStorageDescr returned no rows. "
+        "Check the agent view and rouser permissions."
+    )
+
+    try:
+        rows = await client.async_get_storage_table()
+    except Exception as err:
+        pytest.fail(
+            f"SNMP storage table read failed for version {version}: "
+            f"{type(err).__name__}: {err}"
+        )
 
     assert rows
     assert all(row.index.isdigit() for row in rows)
