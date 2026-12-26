@@ -1,4 +1,4 @@
-"""Tests for independent SNMP permission probes."""
+"""Unit tests for independent SNMP permission probes."""
 
 from unittest.mock import AsyncMock
 
@@ -22,6 +22,7 @@ class FakeValue:
         return self.value
 
 
+@pytest.mark.unit
 @pytest.mark.parametrize(
     ("sysname_result", "storage_result", "expected"),
     [
@@ -66,6 +67,7 @@ async def test_permission_probes_are_independent(
         ("", False),
     ],
 )
+@pytest.mark.unit
 def test_has_snmp_value(value: str, expected: bool) -> None:
     """Verify that SNMP exception values are rejected."""
     result = SnmpClient._has_snmp_value(FakeValue(value))  # pylint: disable=protected-access
