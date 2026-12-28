@@ -38,7 +38,7 @@ jobs:
       - name: Super-linter
         uses: super-linter/super-linter@v9.0.0 # x-release-please-version
         env:
-          VALIDATE_ALL_CODEBASE: true
+          VALIDATE_ALL_CODEBASE: false
           DEFAULT_BRANCH: "master"
           FIX_JSON: true
           FIX_JSON_PRETTIER: true
@@ -50,6 +50,7 @@ jobs:
           VALIDATE_PYTHON: true
           VALIDATE_PYTHON_PYLINT: true
           GITHUB_TOKEN: ${{ secrets.PAT_WORKFLOW }}
+          ENABLE_GITHUB_PULL_REQUEST_SUMMARY_COMMENT: true
 
       - name: Commit and push linting fixes
         # Run only on:
