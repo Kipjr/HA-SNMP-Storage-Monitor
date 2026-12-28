@@ -49,7 +49,7 @@ jobs:
           VALIDATE_JSON_PRETTIER: true
           VALIDATE_PYTHON: true
           VALIDATE_PYTHON_PYLINT: true
-
+          GITHUB_TOKEN: ${{ secrets.PAT_WORKFLOW }}
   
       - name: Commit and push linting fixes
         # Run only on:
