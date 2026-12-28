@@ -10,7 +10,7 @@
 
 All files and directories linted successfully
 
-For more information, see the [GitHub Actions workflow run](https://github.com/Kipjr/HA-SNMP-Storage-Monitor/actions/runs/52400593740)
+For more information, see the [GitHub Actions workflow run](https://github.com/Kipjr/HA-SNMP-Storage-Monitor/actions/runs/52400827940)
 
 Powered by [Super-linter](https://github.com/super-linter/super-linter)\
 Super-linter revision: `2da136927bd4a73596db63044b504547c62cb854`\
