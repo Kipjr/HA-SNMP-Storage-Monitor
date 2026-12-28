@@ -33,6 +33,7 @@ jobs:
           # list of files that changed across commits
           fetch-depth: 0
           persist-credentials: true
+          token: ${{ secrets.PAT_WORKFLOW}}
 
       - name: Super-linter
         uses: super-linter/super-linter@v9.0.0 # x-release-please-version
@@ -48,7 +49,8 @@ jobs:
           VALIDATE_JSON_PRETTIER: true
           VALIDATE_PYTHON: true
           VALIDATE_PYTHON_PYLINT: true
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  
       - name: Commit and push linting fixes
         # Run only on:
         # - Pull requests
@@ -62,5 +64,4 @@ jobs:
           commit_message: "chore: fix linting issues"
           commit_user_name: super-linter
           commit_user_email: super-linter@super-linter.dev
-          token: ${{ secrets.PAT_WORKFLOW}}
-
+          
