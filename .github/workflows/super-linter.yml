@@ -62,3 +62,5 @@ jobs:
           commit_message: "chore: fix linting issues"
           commit_user_name: super-linter
           commit_user_email: super-linter@super-linter.dev
+          token: ${{ secrets.PAT_WORKFLOW}}
+
