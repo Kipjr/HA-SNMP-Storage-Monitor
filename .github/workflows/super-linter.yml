@@ -16,6 +16,7 @@ jobs:
       # contents permission to clone the repository
       contents: write
       packages: read
+      actions: write
       # issues and pull-requests permissions to write results as pull
       # request comments. Omit them if you don't need summary comments
       issues: write
