@@ -1,4 +1,9 @@
 # HA-SNMP-Storage-Monitor
+[![Validate with hassfest](https://github.com/Kipjr/HA-SNMP-Storage-Monitor/actions/workflows/hassfest.yml/badge.svg)](https://github.com/Kipjr/HA-SNMP-Storage-Monitor/actions/workflows/hassfest.yml)
+[![HACS Action](https://github.com/Kipjr/HA-SNMP-Storage-Monitor/actions/workflows/HACSAction.yml/badge.svg)](https://github.com/Kipjr/HA-SNMP-Storage-Monitor/actions/workflows/HACSAction.yml)
+[![Lint Code Base](https://github.com/Kipjr/HA-SNMP-Storage-Monitor/actions/workflows/super-linter.yml/badge.svg?event=push)](https://github.com/Kipjr/HA-SNMP-Storage-Monitor/actions/workflows/super-linter.yml)
+[![SNMP integration matrix](https://github.com/Kipjr/HA-SNMP-Storage-Monitor/actions/workflows/snmp-integration.yml/badge.svg)](https://github.com/Kipjr/HA-SNMP-Storage-Monitor/actions/workflows/snmp-integration.yml)
+[![Tests](https://github.com/Kipjr/HA-SNMP-Storage-Monitor/actions/workflows/tests.yml/badge.svg?event=push)](https://github.com/Kipjr/HA-SNMP-Storage-Monitor/actions/workflows/tests.yml)
 
 Home Assistant custom integration for monitoring memory and fixed disks over SNMP.
 
