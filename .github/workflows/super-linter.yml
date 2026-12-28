@@ -3,9 +3,9 @@ name: Lint Code Base
 
 on:
   push:
-    branches: [ "dev" ]
+    branches: ["dev"]
   pull_request:
-    branches: ["master","dev"]
+    branches: ["master", "dev"]
 
 permissions:
   contents: read
@@ -50,7 +50,7 @@ jobs:
           VALIDATE_PYTHON: true
           VALIDATE_PYTHON_PYLINT: true
           GITHUB_TOKEN: ${{ secrets.PAT_WORKFLOW }}
-  
+
       - name: Commit and push linting fixes
         # Run only on:
         # - Pull requests
@@ -64,4 +64,3 @@ jobs:
           commit_message: "chore: fix linting issues"
           commit_user_name: super-linter
           commit_user_email: super-linter@super-linter.dev
-          

@@ -1,9 +1,7 @@
 {
   "domain": "snmp_storage_monitor",
   "name": "SNMP Storage Monitor",
-  "codeowners": [
-    "@Kipjr"
-  ],
+  "codeowners": ["@Kipjr"],
   "config_flow": true,
   "documentation": "https://github.com/kipjr/ha-snmp-storage-monitor",
   "integration_type": "hub",
